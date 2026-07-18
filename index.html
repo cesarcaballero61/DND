@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Registro de la Compañía — Fichas de Personajes</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="stylesheet" href="estilo.css">
+ <link
+  href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cinzel+Decorative:wght@700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@500;700&display=swap"
+  rel="stylesheet">
+
+</head>
+
+<body>
+
+ <div class="app">
+  <header class="board-header">
+   <div class="header-content">
+    <p class="eyebrow">Registro de la Compañía</p>
+    <h1>Fichas de Personajes</h1>
+    <p class="tagline">Puntos de golpe, clase de armadura y atributos, siempre al día — guardados en tu propio archivo
+     JSON.</p>
+   </div>
+   <div class="header-actions">
+    <button class="btn primary" id="btnAdd">+ Nuevo personaje</button>
+    <button class="btn" id="btnExport">Guardar en JSON</button>
+    <label class="file-label">Cargar JSON
+     <input type="file" id="fileImport" accept="application/json,.json" hidden>
+    </label>
+   </div>
+  </header>
+
+  <main class="cards-grid" id="cardsGrid"></main>
+ </div>
+
+ <div class="modal-overlay hidden" id="modalOverlay">
+  <div class="modal">
+   <h2 id="modalTitle">Nuevo personaje</h2>
+   <form id="charForm">
+    <input type="hidden" id="charId">
+    <div class="form-grid">
+     <div class="field full">
+      <label for="fName">Nombre</label>
+      <input type="text" id="fName" required maxlength="40">
+     </div>
+     <div class="field full">
+      <label for="fClass">Raza y clase</label>
+      <input type="text" id="fClass" placeholder="p. ej. Elfo, Mago nivel 5" maxlength="60">
+     </div>
+
+     <div class="field">
+      <label for="fHp">HP actual</label>
+      <input type="number" id="fHp" required>
+     </div>
+     <div class="field">
+      <label for="fHpMax">HP máximo</label>
+      <input type="number" id="fHpMax" required min="1">
+     </div>
+
+     <div class="field">
+      <label for="fCa">CA</label>
+      <input type="number" id="fCa" required>
+     </div>
+     <div class="field">
+      <label for="fStatus">Estado</label>
+      <select id="fStatus"></select>
+     </div>
+
+     <div class="field">
+      <label for="fStr">Fuerza</label>
+      <input type="number" id="fStr" required>
+     </div>
+     <div class="field">
+      <label for="fInt">Inteligencia</label>
+      <input type="number" id="fInt" required>
+     </div>
+     <div class="field">
+      <label for="fCon">Constitución</label>
+      <input type="number" id="fCon" required>
+     </div>
+     <div class="field">
+      <label for="fCha">Carisma</label>
+      <input type="number" id="fCha" required>
+     </div>
+    </div>
+
+    <div class="modal-buttons">
+     <button type="button" class="btn ghost" id="btnCancel">Cancelar</button>
+     <button type="submit" class="btn primary">Guardar personaje</button>
+    </div>
+   </form>
+  </div>
+ </div>
+
+ <script src="funciones.js"></script>
+</body>
+
+</html>
